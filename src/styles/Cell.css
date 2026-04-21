@@ -1,0 +1,56 @@
+.cell {
+  aspect-ratio: 1;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  font-size: 32px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  color: #333;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.cell:hover:not(.disabled) {
+  background: #f9f9f9;
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+  border-color: #667eea;
+}
+
+.cell.x {
+  color: #667eea;
+  font-weight: bold;
+}
+
+.cell.o {
+  color: #764ba2;
+  font-weight: bold;
+}
+
+.cell.disabled {
+  cursor: not-allowed;
+}
+
+.cell.winner-cell {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  animation: winnerHighlight 0.6s ease-out;
+}
+
+@keyframes winnerHighlight {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
